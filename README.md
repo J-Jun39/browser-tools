@@ -87,7 +87,8 @@ python3 tests/run_tests.py
 
 - [x] 사이트 주소(`https://j-jun39.github.io/browser-tools/`)로 전체 치환
 - [x] 개인정보처리방침 운영자 이메일(`sam9310@naver.com`) 기입
-- [ ] `ads.txt`의 `pub-0000000000000000` 을 애드센스 게시자 ID로 교체
+- [x] `ads.txt`·`<head>` 로더 스크립트에 게시자 ID(`pub-1826107000092099`) 반영
+- [ ] 애드센스에서 광고 단위(`data-ad-slot`) 번호를 발급받아 슬롯 주석 해제
 - [ ] `og-image.png`를 원하면 브랜드에 맞게 교체(1200×630)
 - [ ] `lastmod`(sitemap)와 `datePublished` 성격의 날짜 표기 갱신
 - [ ] 실제 기기(360px 폰, 태블릿, 데스크톱)에서 탭·다운로드 확인
@@ -97,7 +98,7 @@ python3 tests/run_tests.py
 
 1. 사이트를 먼저 배포하고, 도구 4개와 FAQ·사용법·개인정보처리방침이 모두 노출되는지 확인합니다.
 2. 애드센스 → **사이트** → 도메인 추가 → 소유권 확인(ads.txt 또는 메타 태그).
-3. `index.html` `<head>`에 로더 스크립트를 넣습니다.
+3. `index.html` `<head>`에 로더 스크립트를 넣습니다(게시자 ID `ca-pub-1826107000092099`로 반영 완료).
 
 ```html
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -105,7 +106,7 @@ python3 tests/run_tests.py
 
 4. 광고를 넣을 자리의 주석을 풀고 `data-ad-client`, `data-ad-slot`을 본인 값으로 바꿉니다.
    - 상단 리더보드: `<aside class="ad-slot ad-slot--top">`
-   - 도구 하단: 각 패널의 `<aside class="ad-slot ad-slot--mid">` (4곳)
+   - 도구 하단: 각 패널의 `<aside class="ad-slot ad-slot--mid">` (3곳)
    - 푸터 위: `<aside class="ad-slot ad-slot--bottom">`
 5. 광고 단위를 넣은 `<ins>` 바로 뒤에 `(adsbygoogle = window.adsbygoogle || []).push({});`를 둡니다.
 6. 자동 광고를 쓸 경우에도 도구 조작 영역(버튼·입력창) 위에는 배치하지 않습니다. 오클릭으로 이어져 정책 위반이 됩니다.
