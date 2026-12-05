@@ -1,0 +1,9 @@
+# 브라우저 툴킷 — 이미지·텍스트 변환 도구
+User-agent: *
+Allow: /
+
+# 크롤링 예외 경로 (테스트 파일, 압축본)
+Disallow: /tests/
+Disallow: /README.md
+
+Sitemap: https://j-jun39.github.io/browser-tools/sitemap.xml
