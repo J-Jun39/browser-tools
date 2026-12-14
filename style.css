@@ -63,7 +63,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 116px;
 }
 
 body {
@@ -703,7 +703,7 @@ code {
 .guide > h2 { margin: 38px 0 12px; }
 .guide > h2:first-child { margin-top: 0; }
 .guide > h3 { margin: 24px 0 8px; }
-.guide h2, .guide h3 { scroll-margin-top: 120px; }
+.guide h2, .guide h3 { scroll-margin-top: 122px; }
 .guide p, .guide li { color: var(--ink-2); }
 .guide strong { color: var(--ink); }
 .guide .table-scroll { margin: 0 0 1.1em; }
@@ -720,7 +720,7 @@ code {
 .code-block code { background: none; border: 0; padding: 0; font-size: 1em; word-break: normal; }
 
 .toc {
-  margin: 0 0 6px; padding: 14px 18px 14px 34px;
+  max-width: 34em; margin: 0 0 6px; padding: 14px 18px 14px 34px;
   background: var(--card); border: 1px solid var(--line);
   border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
   font-size: .88rem; color: var(--ink-2);
