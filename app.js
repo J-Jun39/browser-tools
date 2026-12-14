@@ -664,6 +664,16 @@
         activateTab(name);
       });
     });
+
+    /* 다른 페이지(가이드)에서 ./#json 처럼 들어온 경우 해당 탭을 연다 */
+    function fromHash() {
+      var name = String((global.location && global.location.hash) || '').replace('#', '');
+      if (name === 'image' || name === 'json' || name === 'text' || name === 'regex') {
+        activateTab(name);
+      }
+    }
+    fromHash();
+    if (global.addEventListener) global.addEventListener('hashchange', fromHash);
   }
 
   /* ------------------------------ 이미지 ------------------------------ */

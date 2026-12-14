@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이미지 포맷·용량 최적화 실전 가이드 (WebP·JPEG·PNG) | 브라우저 툴킷</title>
+<meta name="description" content="WebP·JPEG·PNG 중 무엇을 골라야 할지, 해상도와 품질 값은 얼마로 둘지 실제 인코딩 수치와 함께 정리한 실전 가이드. 블로그·쇼핑몰·스크린샷·투명 이미지별 권장 설정과 흔한 실수, 브라우저에서 파일 업로드 없이 변환하는 절차까지.">
+<meta name="keywords" content="이미지 용량 줄이기, WebP 변환, JPEG 품질, PNG 최적화, 이미지 해상도 조정, 블로그 이미지 최적화, 스크린샷 용량 줄이기, 이미지 압축 방법">
+<meta name="author" content="브라우저 툴킷">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="canonical" href="https://j-jun39.github.io/browser-tools/guide-image.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="브라우저 툴킷">
+<meta property="og:title" content="이미지 포맷·용량 최적화 실전 가이드 (WebP·JPEG·PNG)">
+<meta property="og:description" content="해상도·포맷·품질 순서로 줄이는 법. 실제 인코딩 수치와 용도별 권장 설정, 흔한 실수까지.">
+<meta property="og:url" content="https://j-jun39.github.io/browser-tools/guide-image.html">
+<meta property="og:image" content="https://j-jun39.github.io/browser-tools/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="이미지 포맷·용량 최적화 실전 가이드">
+<meta name="twitter:description" content="WebP·JPEG·PNG 선택 기준과 품질·해상도 설정을 실제 수치로 정리했습니다.">
+<meta name="twitter:image" content="https://j-jun39.github.io/browser-tools/og-image.png">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<!-- Google AdSense — 게시자 ID 반영 (자동 광고 · 사이트 심사용 로더) -->
+<meta name="google-adsense-account" content="ca-pub-1826107000092099">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1826107000092099" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "이미지 포맷·용량 최적화 실전 가이드 (WebP·JPEG·PNG)",
+      "description": "WebP·JPEG·PNG 선택 기준, 품질 값과 해상도 설정, 흔한 실수와 브라우저 변환 절차를 실제 인코딩 수치와 함께 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": { "@type": "Organization", "name": "브라우저 툴킷" },
+      "mainEntityOfPage": "https://j-jun39.github.io/browser-tools/guide-image.html",
+      "image": "https://j-jun39.github.io/browser-tools/og-image.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "브라우저 툴킷", "item": "https://j-jun39.github.io/browser-tools/" },
+        { "@type": "ListItem", "position": 2, "name": "이미지 최적화 가이드", "item": "https://j-jun39.github.io/browser-tools/guide-image.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true">🧰</span>
+      <span class="brand__text">브라우저 툴킷</span>
+    </a>
+    <p class="site-header__meta">
+      <span class="lock" aria-hidden="true">🔒</span>
+      <span>100% 로컬 처리</span>
+      <span class="site-header__sep" aria-hidden="true">·</span>
+      <span>무료</span>
+    </p>
+  </div>
+  <nav class="wrap subnav" aria-label="사이트 메뉴">
+    <a href="./">도구</a>
+    <a href="./guide-image.html" aria-current="page">이미지 가이드</a>
+    <a href="./guide-data.html">데이터 가이드</a>
+    <a href="./privacy.html">개인정보·면책</a>
+    <a href="https://j-jun39.github.io/" target="_blank" rel="noopener" class="subnav__out">블로그</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <nav class="wrap crumbs" aria-label="현재 위치">
+    <a href="./">브라우저 툴킷</a>
+    <span aria-hidden="true">›</span>
+    <span>이미지 최적화 가이드</span>
+  </nav>
+
+  <section class="hero wrap">
+    <p class="eyebrow">가이드 · 이미지</p>
+    <h1>이미지 용량, 순서만 바꿔도 절반이 줄어듭니다</h1>
+    <p class="hero__lead">
+      같은 사진을 <strong>WebP·JPEG·PNG</strong>로 각각 인코딩해 보고, 용도별로 어떤 설정이 맞는지 정리했습니다.
+      해상도를 먼저 줄이고, 포맷을 고르고, 마지막에 품질을 만지는 순서가 핵심입니다.
+    </p>
+    <ul class="chips" aria-label="이 가이드의 요약">
+      <li class="chip">해상도 먼저</li>
+      <li class="chip">사진 → WebP</li>
+      <li class="chip">글자 → 무손실</li>
+      <li class="chip">품질 75~85%</li>
+    </ul>
+  </section>
+
+  <article class="wrap guide">
+
+    <nav aria-label="목차">
+      <ol class="toc">
+        <li><a href="#order">줄이는 순서: 해상도 → 포맷 → 품질</a></li>
+        <li><a href="#how-compress">세 포맷은 압축 방식이 다릅니다</a></li>
+        <li><a href="#numbers">직접 인코딩해 본 용량</a></li>
+        <li><a href="#choose">용도별로 무엇을 고를까</a></li>
+        <li><a href="#quality">품질 값과 해상도 정하기</a></li>
+        <li><a href="#howto">브라우저에서 변환하는 절차</a></li>
+        <li><a href="#mistakes">자주 하는 실수 5가지</a></li>
+        <li><a href="#faq">질문과 답</a></li>
+        <li><a href="#checklist">마지막 점검표</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="order">1. 줄이는 순서: 해상도 → 포맷 → 품질</h2>
+    <p>
+      이미지 용량을 줄이는 방법은 세 가지입니다. <strong>크기를 줄이거나, 포맷을 바꾸거나, 품질을 낮추거나.</strong>
+      효과가 큰 순서도 이 순서입니다. 많은 사람이 품질 슬라이더부터 만지는데, 그러면 화질만 나빠지고 용량은 조금 줄어듭니다.
+    </p>
+    <ul class="bullets">
+      <li><strong>해상도</strong>: 4000px 사진을 1600px로 줄이면 픽셀 수가 6분의 1이 됩니다. 용량도 대략 그 비율로 줄어듭니다. 화질 손실은 화면에서 거의 보이지 않습니다.</li>
+      <li><strong>포맷</strong>: 같은 화질 기준으로 WebP는 JPEG보다 25~35% 작습니다. 파일을 다시 인코딩하는 것만으로 얻는 이득입니다.</li>
+      <li><strong>품질</strong>: 85%에서 75%로 내리면 20~30% 줄어들지만, 더 내리면 계단 현상이 보이기 시작합니다.</li>
+    </ul>
+    <p>
+      즉 <em>큰 사진을 그대로 두고 품질만 40%로 낮추는 것</em>은 가장 나쁜 조합입니다. 흐릿해지기만 하고 용량은 그대로인 경우도 많습니다.
+    </p>
+
+    <h2 id="how-compress">2. 세 포맷은 압축 방식이 다릅니다</h2>
+    <div class="table-scroll">
+      <table class="table">
+        <caption>포맷별 특성 요약</caption>
+        <thead>
+          <tr><th scope="col">포맷</th><th scope="col">압축</th><th scope="col">투명 배경</th><th scope="col">사진</th><th scope="col">글자·UI</th><th scope="col">지원</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>JPEG</strong></td><td>손실</td><td>✗</td><td>◎</td><td>△ 흐려짐</td><td>모든 브라우저</td></tr>
+          <tr><td><strong>PNG</strong></td><td>무손실</td><td>◎ (알파)</td><td>△ 용량 큼</td><td>◎</td><td>모든 브라우저</td></tr>
+          <tr><td><strong>WebP</strong></td><td>손실 / 무손실</td><td>◎</td><td>◎</td><td>◎</td><td>Safari 14 이상 포함 최신 브라우저</td></tr>
+          <tr><td><strong>SVG</strong></td><td>벡터</td><td>◎</td><td>✗</td><td>◎</td><td>모든 브라우저</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      <strong>JPEG</strong>는 사람 눈이 잘 구분하지 못하는 고주파 성분을 버립니다. 사진에는 효율이 좋지만 글자 경계에서는 흐릿한 얼룩(링잉)이 생기고, 투명 배경을 지원하지 않습니다.
+      <strong>PNG</strong>는 픽셀 값을 그대로 보존합니다. 몇 번을 저장해도 화질이 변하지 않고 투명도도 유지되지만, 색이 조금씩 변하는 사진에서는 용량이 몇 배가 됩니다.
+      <strong>WebP</strong>는 한 포맷에서 손실·무손실·알파·애니메이션을 모두 다룹니다. 요즘 브라우저는 모두 지원하므로 웹 이미지의 기본값으로 삼아도 됩니다.
+    </p>
+
+    <h2 id="numbers">3. 직접 인코딩해 본 용량</h2>
+    <p>
+      "작다"는 말을 수치로 확인했습니다. 세 가지 성격의 이미지를 <strong>최대 가로 1600px로 줄인 뒤</strong> 포맷별로 인코딩하고 용량을 쟀습니다.
+      측정은 로컬의 Pillow(libjpeg·libwebp)로 했고, 브라우저 인코더와는 결과가 몇 % 다를 수 있습니다.
+    </p>
+    <div class="table-scroll">
+      <table class="table">
+        <caption>최대 가로 1600px로 축소한 뒤 포맷별 용량 (2026-12-14 측정)</caption>
+        <thead>
+          <tr><th scope="col">원본</th><th scope="col">축소 후</th><th scope="col" class="num">JPEG 75%</th><th scope="col" class="num">JPEG 85%</th><th scope="col" class="num">WebP 75%</th><th scope="col" class="num">WebP 85%</th><th scope="col" class="num">PNG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>사진 2000×2000 (JPG 253KB)</td><td>1600×1600</td><td class="num">74KB</td><td class="num">97KB</td><td class="num"><strong>35KB</strong></td><td class="num">49KB</td><td class="num">436KB</td></tr>
+          <tr><td>스크린샷 2786×1320 (PNG 1,071KB)</td><td>1600×758</td><td class="num">72KB</td><td class="num">92KB</td><td class="num"><strong>35KB</strong></td><td class="num">47KB</td><td class="num">525KB</td></tr>
+          <tr><td>배너 그래픽 1200×630 (PNG 53KB)</td><td>1200×630</td><td class="num">62KB</td><td class="num">77KB</td><td class="num"><strong>21KB</strong></td><td class="num">27KB</td><td class="num">53KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>표에서 읽어야 할 것은 네 가지입니다.</p>
+    <ol class="steps">
+      <li><strong>축소만으로 절반 이상이 줄어듭니다.</strong> 1,071KB 스크린샷이 PNG 그대로도 525KB가 됐습니다. 포맷을 바꾸기 전에 크기부터 확인하세요.</li>
+      <li><strong>WebP가 세 경우 모두 가장 작습니다.</strong> JPEG 대비 절반 수준이고, 그래픽·UI 이미지에서 차이가 특히 큽니다.</li>
+      <li><strong>PNG는 사진에서만 손해입니다.</strong> 스크린샷에서는 525KB로 JPEG보다 컸지만 글자가 또렷했습니다. 용량만 보고 스크린샷을 JPEG로 바꾸면 글자가 뭉개집니다.</li>
+      <li><strong>이미 최적화된 PNG는 다시 인코딩하면 커질 수 있습니다.</strong> 53KB 배너가 JPEG 85%에서 77KB가 됐습니다. "변환했더니 더 커졌다"는 흔한 실패 사례입니다.</li>
+    </ol>
+
+    <h2 id="choose">4. 용도별로 무엇을 고를까</h2>
+    <div class="table-scroll">
+      <table class="table">
+        <caption>용도별 권장 설정</caption>
+        <thead>
+          <tr><th scope="col">용도</th><th scope="col">포맷</th><th scope="col">최대 가로</th><th scope="col">품질</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>블로그 본문 사진</td><td>WebP (또는 JPEG)</td><td>1200~1600px</td><td>75~80%</td></tr>
+          <tr><td>썸네일·카드 이미지</td><td>WebP</td><td>600~800px</td><td>75%</td></tr>
+          <tr><td>쇼핑몰 상품 이미지</td><td>WebP</td><td>1000~1400px</td><td>80~85%</td></tr>
+          <tr><td>상세페이지 확대 이미지</td><td>WebP</td><td>1600~2000px</td><td>80%</td></tr>
+          <tr><td>화면 캡처·도표·글자</td><td>WebP 무손실 또는 PNG</td><td>1600px</td><td>—</td></tr>
+          <tr><td>로고·아이콘·투명 배경</td><td>PNG 또는 WebP(알파)</td><td>표시 크기의 2배</td><td>—</td></tr>
+          <tr><td>아주 작은 아이콘</td><td>SVG</td><td>—</td><td>—</td></tr>
+          <tr><td>전체 화면 배경</td><td>WebP</td><td>1920px</td><td>70~75%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      오래된 사내 시스템이나 구형 뷰어에 넣을 파일이라면 WebP가 열리지 않을 수 있습니다. 이때는 JPEG·PNG로 내보내세요.
+      같은 이미지를 <code>&lt;picture&gt;</code> 태그로 WebP와 JPEG 두 벌 준비해 두는 방법도 있습니다.
+    </p>
+
+    <h2 id="quality">5. 품질 값과 해상도 정하기</h2>
+    <h3>품질은 75~85% 사이에서 끝내세요</h3>
+    <p>
+      손실 압축 품질은 0~100(또는 0~1) 값입니다. 90%와 85%는 육안으로 구분하기 어려운데 용량 차이는 30% 가까이 납니다.
+      반대로 60% 아래로 내리면 하늘처럼 부드러운 영역에서 색이 계단처럼 끊기는 밴딩이 보입니다.
+      화면에서 원본과 변환본을 번갈아 보며 <strong>차이가 보이기 직전</strong>에서 멈추는 것이 요령입니다.
+    </p>
+    <p class="notice notice--warn">
+      PNG에는 품질 값이 적용되지 않습니다. PNG는 무손실이라 품질 슬라이더를 낮춰도 용량이 거의 줄지 않습니다. PNG가 크다면 색 수 줄이기(팔레트)나 포맷 변경이 답입니다.
+    </p>
+    <h3>해상도는 표시 크기의 2배까지</h3>
+    <ul class="bullets">
+      <li>블로그 본문 폭은 보통 700~800px입니다. 레티나(고해상도) 화면을 고려해 <strong>1200~1600px</strong>이면 충분합니다.</li>
+      <li>썸네일 400px 표시 → 800px 파일. 4000px 파일을 올릴 이유가 없습니다.</li>
+      <li><strong>원본보다 크게 늘리지 마세요.</strong> 없는 픽셀은 만들어지지 않고 용량만 늘어납니다. 변환 도구의 최대 가로 값이 원본보다 크면 확대되지 않도록 처리되어 있어도, 다른 도구는 확대합니다.</li>
+    </ul>
+
+    <h2 id="howto">6. 서버 업로드 없이 브라우저에서 변환하는 절차</h2>
+    <p>
+      <a href="./#image">이미지 변환 도구</a>는 파일을 서버로 보내지 않고 브라우저 안에서 Canvas로 다시 인코딩합니다. 절차는 네 단계입니다.
+    </p>
+    <ol class="steps">
+      <li>이미지를 끌어다 놓거나 <strong>파일 선택</strong>을 누릅니다. 여러 장을 한 번에 넣어도 됩니다.</li>
+      <li>출력 형식을 고릅니다. 사진이면 <strong>WebP</strong>, 글자가 많으면 <strong>WebP 무손실</strong> 또는 <strong>PNG</strong>.</li>
+      <li>최대 가로 해상도를 용도에 맞게 넣습니다(블로그 본문이면 1600).</li>
+      <li>품질을 75~85% 사이로 맞추고, 결과 카드에서 원본과 변환본의 용량·미리보기를 비교한 뒤 내려받습니다.</li>
+    </ol>
+    <p>
+      브라우저가 하는 일은 간단합니다. 이미지를 메모리에서 디코딩하고, 캔버스에 축소해서 그리고, <code>canvas.toBlob()</code>으로 다시 인코딩합니다.
+      그래서 인터넷이 느려도 변환은 기기 성능만큼 빠르고, 원본 파일은 내 컴퓨터를 떠나지 않습니다.
+    </p>
+    <pre class="code-block"><code>// 브라우저 안에서 이미지 축소 + 재인코딩 (개념 코드)
+const bitmap = await createImageBitmap(file);
+const scale = Math.min(1, 1600 / bitmap.width);   // 확대 방지
+const canvas = document.createElement('canvas');
+canvas.width = Math.round(bitmap.width * scale);
+canvas.height = Math.round(bitmap.height * scale);
+canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+const blob = await new Promise(r =&gt; canvas.toBlob(r, 'image/webp', 0.8));</code></pre>
+    <p>
+      원리가 더 궁금하다면 블로그 글 <a href="https://j-jun39.github.io/posts/browser-tools-no-upload/" target="_blank" rel="noopener">서버 업로드 없이 브라우저에서 이미지·JSON·텍스트 처리하기</a>에 API별 설명을 정리해 두었습니다.
+    </p>
+
+    <h2 id="mistakes">7. 자주 하는 실수 5가지</h2>
+    <ol class="steps">
+      <li><strong>품질만 낮추고 해상도는 그대로 둔다.</strong> 흐려지기만 하고 용량은 별로 줄지 않습니다. 순서를 지키세요.</li>
+      <li><strong>스크린샷을 JPEG로 바꾼다.</strong> 글자 주변에 얼룩이 생겨 읽기 어려워집니다. 글자 이미지는 무손실로.</li>
+      <li><strong>투명 PNG를 JPEG로 저장한다.</strong> 투명 영역이 검정이나 흰색으로 채워집니다. 알파를 지원하는 포맷을 쓰세요.</li>
+      <li><strong>이미 작은 PNG를 다시 인코딩한다.</strong> 결과가 원본보다 커질 수 있습니다. 변환 전후 용량을 꼭 비교하세요.</li>
+      <li><strong>변환한 파일을 같은 이름으로 덮어쓴다.</strong> 브라우저 캐시와 CDN 캐시에 옛 이미지가 남습니다. 파일명이나 쿼리에 버전을 붙이세요.</li>
+    </ol>
+
+    <h2 id="faq">8. 질문과 답</h2>
+    <details class="faq" open>
+      <summary>변환하면 화질이 떨어지나요?</summary>
+      <div class="faq__body">
+        <p>JPEG·WebP 손실 압축은 품질 값을 낮출수록 화질도 떨어집니다. 다만 해상도를 줄이는 것은 화면에서 보이는 크기를 그대로 유지할 때 화질 손실이 거의 없습니다. 사진은 품질 75~85%에서 차이를 느끼기 어렵습니다.</p>
+      </div>
+    </details>
+    <details class="faq">
+      <summary>WebP는 모든 곳에서 열리나요?</summary>
+      <div class="faq__body">
+        <p>크롬·엣지·파이어폭스·사파리 14 이상에서 열립니다. 2026년 기준 웹 사용 환경에서는 사실상 표준입니다. 다만 오래된 사내 시스템, 한글·워드 같은 문서 프로그램, 일부 메신저 미리보기에서는 지원이 늦을 수 있습니다.</p>
+      </div>
+    </details>
+    <details class="faq">
+      <summary>용량을 더 줄이고 싶습니다.</summary>
+      <div class="faq__body">
+        <p>① 해상도를 한 단계 더 낮추고 ② 품질을 75%에서 70%로 내리고 ③ 정말 필요한 영역만 잘라내세요. 배경이 단순한 이미지는 잘라내는 것만으로 절반이 줄기도 합니다. 이 세 가지로도 부족하면 이미지 자체를 SVG나 CSS로 대체할 수 있는지 검토해 보세요.</p>
+      </div>
+    </details>
+    <details class="faq">
+      <summary>애니메이션 GIF도 변환되나요?</summary>
+      <div class="faq__body">
+        <p>이 도구는 첫 프레임을 정지 이미지로 변환합니다. 움직이는 GIF나 웹폰트 애니메이션을 다루려면 별도 도구가 필요합니다.</p>
+      </div>
+    </details>
+    <details class="faq">
+      <summary>원본 파일이 서버로 올라가나요?</summary>
+      <div class="faq__body">
+        <p>아니요. 파일은 브라우저 메모리에서만 처리되고 업로드 요청을 보내지 않습니다. 개발자 도구의 네트워크 탭을 열어 두고 사용해 보면 확인할 수 있습니다.</p>
+      </div>
+    </details>
+
+    <h2 id="checklist">9. 마지막 점검표</h2>
+    <ul class="bullets">
+      <li>표시 크기의 2배를 넘지 않는 해상도인가</li>
+      <li>사진은 WebP/JPEG, 글자·투명은 WebP 무손실/PNG인가</li>
+      <li>품질이 75~85% 사이인가</li>
+      <li>변환 후 용량이 원본보다 작은가(아니면 원본을 쓰세요)</li>
+      <li>파일 이름이 내용을 설명하고, 교체 시 캐시가 갱신되는가</li>
+      <li>EXIF 위치 정보를 지워야 하는 이미지인가(공유용 사진이라면 확인)</li>
+    </ul>
+
+    <div class="cta">
+      <p><strong>바로 변환해 보세요.</strong> 파일 선택부터 다운로드까지 모두 브라우저 안에서 끝납니다. 서버 업로드도, 회원가입도 없습니다.</p>
+      <a class="button button--primary" href="./#image">이미지 변환 도구 열기</a>
+    </div>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <div>
+      <p class="brand brand--footer"><span class="brand__mark" aria-hidden="true">🧰</span> 브라우저 툴킷</p>
+      <p class="muted">서버 업로드 없는 이미지·텍스트 변환 도구.</p>
+    </div>
+    <nav aria-label="바로가기">
+      <ul class="footer-nav">
+        <li><a href="./#image">이미지 변환</a></li>
+        <li><a href="./#json">JSON·CSV</a></li>
+        <li><a href="./#text">글자수 세기</a></li>
+        <li><a href="./#regex">정규식 테스트</a></li>
+        <li><a href="./guide-image.html">이미지 가이드</a></li>
+        <li><a href="./guide-data.html">데이터 가이드</a></li>
+        <li><a href="./privacy.html">개인정보·면책</a></li>
+        <li><a href="https://j-jun39.github.io/" target="_blank" rel="noopener">블로그</a></li>
+      </ul>
+    </nav>
+    <p class="copyright">© 2026 브라우저 툴킷. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

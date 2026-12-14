@@ -677,6 +677,78 @@ code {
 
 .quick { display: flex; flex-wrap: wrap; gap: 6px; }
 
+/* ------------------------------------------------- subnav / guide pages */
+.subnav {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px 2px;
+  padding-bottom: 10px; margin-top: -6px;
+  font-size: .845rem; font-weight: 600;
+}
+.subnav a {
+  color: var(--ink-2); text-decoration: none; padding: 5px 11px;
+  border-radius: 7px; border: 1px solid transparent; white-space: nowrap;
+}
+.subnav a:hover { color: var(--brand-ink); background: var(--bg-soft); }
+.subnav a[aria-current="page"] {
+  color: var(--brand-ink); background: var(--brand-soft); font-weight: 700;
+  border-color: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+.subnav a.subnav__out::after { content: " \2197"; font-size: .85em; }
+
+.crumbs { margin: 0; padding: 16px 0 0; font-size: .8rem; color: var(--ink-3); }
+.crumbs a { color: var(--ink-2); text-decoration: none; }
+.crumbs a:hover { color: var(--brand); text-decoration: underline; }
+.crumbs span[aria-hidden] { margin: 0 6px; color: var(--ink-3); }
+
+.guide { max-width: 54em; margin-top: 34px; }
+.guide > h2 { margin: 38px 0 12px; }
+.guide > h2:first-child { margin-top: 0; }
+.guide > h3 { margin: 24px 0 8px; }
+.guide h2, .guide h3 { scroll-margin-top: 120px; }
+.guide p, .guide li { color: var(--ink-2); }
+.guide strong { color: var(--ink); }
+.guide .table-scroll { margin: 0 0 1.1em; }
+.guide figcaption { margin-top: 6px; font-size: .8rem; color: var(--ink-3); }
+.guide .notice { margin: 0 0 1.1em; }
+
+.code-block {
+  margin: 0 0 1.1em; padding: 13px 15px; overflow-x: auto;
+  font-family: var(--mono); font-size: .82rem; line-height: 1.62;
+  color: var(--ink); background: var(--bg-soft);
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  -webkit-overflow-scrolling: touch; tab-size: 2;
+}
+.code-block code { background: none; border: 0; padding: 0; font-size: 1em; word-break: normal; }
+
+.toc {
+  margin: 0 0 6px; padding: 14px 18px 14px 34px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-sm);
+  font-size: .88rem; color: var(--ink-2);
+}
+.toc > li { margin: 3px 0; }
+.toc > li::marker { color: var(--brand); font-weight: 700; font-family: var(--mono); }
+.toc a { text-decoration: none; color: var(--ink-2); }
+.toc a:hover { color: var(--brand); text-decoration: underline; }
+
+.cta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px;
+  margin-top: 34px; padding: clamp(18px, 3vw, 26px);
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+}
+.cta p { margin: 0; flex: 1 1 320px; color: var(--ink-2); }
+.cta strong { color: var(--ink); }
+
+.guide-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px; margin-top: 20px;
+}
+.guide-list .card { display: flex; flex-direction: column; gap: 8px; }
+.guide-list .card h3 { margin: 0; }
+.guide-list .card p { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.guide-list .card a.more { margin-top: auto; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.guide-list .card a.more:hover { text-decoration: underline; }
+
 /* -------------------------------------------------------------- security */
 .security { margin-top: 52px; }
 .security__grid {

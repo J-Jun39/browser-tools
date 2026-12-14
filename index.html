@@ -172,6 +172,13 @@
       <span>무료</span>
     </p>
   </div>
+  <nav class="wrap subnav" aria-label="사이트 메뉴">
+    <a href="./" aria-current="page">도구</a>
+    <a href="./guide-image.html">이미지 가이드</a>
+    <a href="./guide-data.html">데이터 가이드</a>
+    <a href="./privacy.html">개인정보·면책</a>
+    <a href="https://j-jun39.github.io/" target="_blank" rel="noopener" class="subnav__out">블로그</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -762,6 +769,30 @@
     -->
   </aside>
 
+  <section class="wrap" id="guides">
+    <header class="panel__head">
+      <h2>실전 가이드</h2>
+      <p>도구를 쓰기 전에 읽으면 시간을 아끼는 글 세 편입니다. 설정 값을 어떻게 정할지, 왜 깨지는지를 원리부터 정리했습니다.</p>
+    </header>
+    <div class="guide-list">
+      <div class="card">
+        <h3>🖼️ 이미지 포맷·용량 최적화</h3>
+        <p>해상도 → 포맷 → 품질 순서로 줄이는 법. WebP·JPEG·PNG를 실제로 인코딩한 용량 비교와 용도별 권장 설정, 흔한 실수 5가지.</p>
+        <a class="more" href="./guide-image.html">가이드 읽기 →</a>
+      </div>
+      <div class="card">
+        <h3>📊 JSON·CSV와 엑셀 한글 깨짐</h3>
+        <p>중첩 객체 펼치기, CSV 이스케이프 규칙, UTF-8 BOM의 원리와 부작용, 선행 0이 사라지는 문제, 글자수·바이트 계산과 정규식 함정.</p>
+        <a class="more" href="./guide-data.html">가이드 읽기 →</a>
+      </div>
+      <div class="card">
+        <h3>🔐 개인정보처리방침·면책조항</h3>
+        <p>파일이 서버로 가지 않는 처리 방식, 쿠키와 광고 사용, 이용자의 권리, 도구 사용 결과에 대한 책임 범위를 정리했습니다.</p>
+        <a class="more" href="./privacy.html">문서 보기 →</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap faq-section" id="faq">
     <h2>자주 묻는 질문</h2>
 
@@ -878,7 +909,10 @@
         <li><a href="#text" data-tab-link="text">글자수 세기</a></li>
         <li><a href="#regex" data-tab-link="regex">정규식 테스트</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#privacy">개인정보처리방침</a></li>
+        <li><a href="./guide-image.html">이미지 가이드</a></li>
+        <li><a href="./guide-data.html">데이터 가이드</a></li>
+        <li><a href="./privacy.html">개인정보·면책</a></li>
+        <li><a href="https://j-jun39.github.io/" target="_blank" rel="noopener">블로그</a></li>
       </ul>
     </nav>
     <p class="copyright">© 2026 브라우저 툴킷. All rights reserved.</p>
