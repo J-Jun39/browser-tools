@@ -694,7 +694,7 @@ code {
 }
 .subnav a.subnav__out::after { content: " \2197"; font-size: .85em; }
 
-.crumbs { margin: 0; padding: 16px 0 0; font-size: .8rem; color: var(--ink-3); }
+.crumbs { padding-top: 16px; font-size: .8rem; color: var(--ink-3); }
 .crumbs a { color: var(--ink-2); text-decoration: none; }
 .crumbs a:hover { color: var(--brand); text-decoration: underline; }
 .crumbs span[aria-hidden] { margin: 0 6px; color: var(--ink-3); }
