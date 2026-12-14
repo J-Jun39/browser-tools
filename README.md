@@ -13,6 +13,9 @@
 ```
 browser-tools/
 ├── index.html          # 마크업 + SEO 메타 + JSON-LD(WebApplication, BreadcrumbList, FAQPage)
+├── guide-image.html    # 가이드: 이미지 포맷·용량 최적화 (웹페이지 수 확보 + 검색 유입)
+├── guide-data.html     # 가이드: JSON↔CSV·엑셀 BOM·글자수·정규식
+├── privacy.html        # 개인정보처리방침 · 쿠키/광고 고지 · 면책조항 상세
 ├── style.css           # 디자인 시스템(라이트/다크, 반응형 360px~)
 ├── app.js              # ToolsCore(순수 로직) + UI
 ├── favicon.svg
@@ -121,6 +124,8 @@ python3 tests/run_tests.py
 ## SEO 메모
 
 - 메타 제목·설명은 도구 이름과 검색 의도를 함께 담았습니다. 도메인 성격에 맞게 다듬어도 됩니다.
+- 가이드 서브페이지(`guide-image.html`, `guide-data.html`, `privacy.html`)는 각자 canonical·OG·JSON-LD·애드센스 로더를 갖고, 상단 `subnav`와 푸터에서 서로 연결됩니다. 페이지를 추가하면 `sitemap.xml`과 모든 페이지의 `subnav`·푸터 목록에 함께 넣으세요.
+- 가이드에서 `./#json` 처럼 들어오면 `app.js`의 `initTabs`가 해시를 읽어 해당 탭을 엽니다.
 - FAQ 10개는 본문 `<details>`와 JSON-LD `FAQPage`가 **같은 문장**이어야 합니다. 문구를 고치면 양쪽을 함께 고치세요(테스트가 검사합니다).
 - 탭으로 숨겨진 패널도 HTML에 그대로 있어 크롤러가 읽을 수 있습니다.
 - 이미지 검색 유입을 노리고 싶다면 도구 사용 예시 스크린샷을 `alt`와 함께 추가하는 것을 권합니다.
